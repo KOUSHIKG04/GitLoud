@@ -26,7 +26,7 @@ export function Footer() {
         <div className="mx-auto w-full max-w-7xl px-10 py-12">
           <div className="flex items-center gap-3">
             <AppLogo className="size-4 text-foreground" />
-            <span className="text-md font-bold tracking-tight text-foreground">
+            <span className="font-[family-name:var(--font-manrope)] text-md font-bold tracking-tight text-foreground">
               GitLoud
             </span>
           </div>
@@ -102,7 +102,7 @@ export function Footer() {
       <div className="overflow-hidden px-4 pt-10 pb-2">
         <div
           aria-hidden="true"
-          className="text-center text-[20vw] md:text-[15vw] font-bold leading-[0.85] tracking-tight bg-linear-to-b from-transparent/30 to-primary/40 bg-clip-text text-transparent -mb-6"
+          className="text-center text-[20vw] md:text-[15vw] font-bold leading-[0.85] tracking-tight text-muted-foreground -mb-6"
         >
           GitLoud
         </div>

@@ -1,10 +1,5 @@
 "use client";
 
-import {
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@repo/ui/components/accordion";
 import { ContentActions } from "./content-actions";
 import type {
   CopyContentHandler,
@@ -13,14 +8,12 @@ import type {
 } from "./generated-content-types";
 
 export function ContentBlock({
-  valueKey,
   title,
   value,
   mediaAttachments,
   onCopy,
   onShare,
 }: {
-  valueKey: string;
   title: string;
   value: string;
   mediaAttachments: ShareMediaAttachment[];
@@ -28,28 +21,21 @@ export function ContentBlock({
   onShare: ShareContentHandler;
 }) {
   return (
-    <AccordionItem
-      value={valueKey}
-      className="rounded-sm border-none bg-card px-5 text-card-foreground shadow-sm"
-    >
-      <AccordionTrigger className="py-4 text-[17px] font-semibold leading-7 hover:no-underline">
-        {title}
-      </AccordionTrigger>
-      <AccordionContent>
-        <div className="space-y-4">
-          <p className="whitespace-pre-wrap wrap-break-word text-base leading-7 text-muted-foreground">
-            {value}
-          </p>
+    <section className="rounded-sm bg-card px-5 pb-4 text-card-foreground shadow-sm">
+      <h3 className="py-4 text-[17px] font-semibold leading-7">{title}</h3>
+      <div className="space-y-4">
+        <p className="whitespace-pre-wrap wrap-break-word text-base leading-7 text-muted-foreground">
+          {value}
+        </p>
 
-          <ContentActions
-            title={title}
-            text={value}
-            mediaAttachments={mediaAttachments}
-            onCopy={onCopy}
-            onShare={onShare}
-          />
-        </div>
-      </AccordionContent>
-    </AccordionItem>
+        <ContentActions
+          title={title}
+          text={value}
+          mediaAttachments={mediaAttachments}
+          onCopy={onCopy}
+          onShare={onShare}
+        />
+      </div>
+    </section>
   );
 }

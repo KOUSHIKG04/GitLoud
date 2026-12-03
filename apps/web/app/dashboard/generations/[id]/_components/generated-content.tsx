@@ -1,6 +1,5 @@
 "use client";
 
-import { Accordion } from "@repo/ui/components/accordion";
 import type { GeneratedContent } from "@repo/shared/generated-content";
 import { toast } from "sonner";
 import {
@@ -197,20 +196,8 @@ export function GeneratedContentView({
               onShare={shareNative}
             />
           ) : (
-            <Accordion
-              type="multiple"
-              defaultValue={[
-                "short-summary",
-                "beginner-friendly-explanation",
-                "technical-summary",
-                "portfolio-bullet",
-                "changelog-entry",
-                "tech-used-and-features",
-              ]}
-              className="grid items-start gap-4 md:grid-cols-2"
-            >
+            <div className="grid items-start gap-4 md:grid-cols-2">
               <ContentBlock
-                valueKey="short-summary"
                 title="Short summary"
                 value={content.shortSummary}
                 mediaAttachments={mediaAttachments}
@@ -219,7 +206,6 @@ export function GeneratedContentView({
               />
 
               <ContentBlock
-                valueKey="beginner-friendly-explanation"
                 title="Beginner-friendly explanation"
                 value={content.beginnerSummary}
                 mediaAttachments={mediaAttachments}
@@ -228,7 +214,6 @@ export function GeneratedContentView({
               />
 
               <ContentBlock
-                valueKey="technical-summary"
                 title="Technical summary"
                 value={content.technicalSummary}
                 mediaAttachments={mediaAttachments}
@@ -237,7 +222,6 @@ export function GeneratedContentView({
               />
 
               <ContentBlock
-                valueKey="portfolio-bullet"
                 title="Portfolio bullet"
                 value={content.portfolioBullet}
                 mediaAttachments={mediaAttachments}
@@ -246,7 +230,6 @@ export function GeneratedContentView({
               />
 
               <ContentBlock
-                valueKey="changelog-entry"
                 title="Changelog entry"
                 value={content.changelogEntry}
                 mediaAttachments={mediaAttachments}
@@ -261,7 +244,7 @@ export function GeneratedContentView({
                 onCopy={copyText}
                 onShare={shareNative}
               />
-            </Accordion>
+            </div>
           )}
         </div>
       )}

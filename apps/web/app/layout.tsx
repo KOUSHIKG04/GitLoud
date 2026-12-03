@@ -3,13 +3,18 @@ import type { Metadata } from "next";
 import { Providers } from "@/components/Providers";
 import { Toaster } from "@repo/ui/components/sonner";
 import { ScrollArea } from "@repo/ui/components/scroll-area";
-import { Geist_Mono } from "next/font/google";
+import { Geist_Mono, Manrope } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { siteUrl } from "@/lib/site-url";
 
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
 });
 
 const siteName = "GitLoud";
@@ -102,7 +107,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body
-        className={`${geistMono.variable} selection:bg-neutral-500/30 relative isolate h-dvh overflow-hidden bg-background`}
+        className={`${geistMono.variable} ${manrope.variable} selection:bg-neutral-500/30 relative isolate h-dvh overflow-hidden bg-background`}
         suppressHydrationWarning
       >
         <ClerkProvider>

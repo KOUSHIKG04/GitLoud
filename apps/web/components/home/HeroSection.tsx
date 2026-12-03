@@ -1,7 +1,6 @@
 "use client";
 
 import { MotionItem, MotionStagger } from "@/components/LandingMotion";
-import { cn } from "@/lib/utils";
 import { Button } from "@repo/ui/components/button";
 import Image from "next/image";
 import { GithubIconIcon } from "@repo/ui/components/icons/logos-github-icon";
@@ -30,15 +29,7 @@ export function HeroSection() {
 
             <MotionItem>
               <h1 className="relative z-10 uppercase text-balance mt-4 sm:mt-5 text-3xl font-bold tracking-tighter sm:text-4xl lg:text-[40px]">
-                Ship it,{" "}
-                <span
-                  className={cn(
-                    "after:rotate-5 after:-skew-5 after:absolute after:bg-primary after:-z-10 after:inset-0 after:content-[''] after:w-full after:h-full",
-                    "text-center tracking-tight inline-block relative z-10 ",
-                  )}
-                >
-                  Make noise.
-                </span>
+                Ship it, Make noise.
               </h1>
             </MotionItem>
 
@@ -46,9 +37,8 @@ export function HeroSection() {
               <p className="mt-3 sm:mt-5 mx-auto max-w-md text-pretty text-sm leading-5.5 text-muted-foreground sm:max-w-2xl sm:text-base lg:text-md tracking-tighter md:block">
                 Paste one GitHub PR or commit link, or connect GitHub to combine
                 up to five PRs or commits from one repository. GitLoud turns the
-                changes into one publish-ready set of{" "}
-                <span className="text-primary/90">social posts</span>,
-                summaries, changelog notes and portfolio bullets.
+                changes into one publish-ready set of social posts, summaries,
+                changelog notes and portfolio bullets.
               </p>
             </MotionItem>
 
@@ -57,7 +47,7 @@ export function HeroSection() {
                 <Button
                   asChild
                   variant="outline"
-                  className="px-6 py-4 active:scale-98 inline-flex items-center gap-2 text-foreground"
+                  className="h-10 gap-2 px-6 text-foreground active:scale-98"
                 >
                   <a
                     href="https://github.com/KOUSHIKG04/GitLoud"
@@ -70,7 +60,7 @@ export function HeroSection() {
                 </Button>
               </MotionItem>{" "}
               <MotionItem>
-                <DashboardGetStartedButton />
+                <DashboardGetStartedButton className="h-10 bg-amber-900 px-6 text-neutral-200 hover:bg-amber-800" />
               </MotionItem>
             </div>
           </MotionStagger>

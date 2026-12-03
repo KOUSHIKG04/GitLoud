@@ -1,12 +1,17 @@
 "use client";
 
 import { AuthRequiredDialog } from "@/components/auth/AuthRequiredDialog";
+import { cn } from "@/lib/utils";
 import { useUser } from "@clerk/nextjs";
 import { Button } from "@repo/ui/components/button";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-export function DashboardGetStartedButton() {
+export function DashboardGetStartedButton({
+  className,
+}: {
+  className?: string;
+}) {
   const { push } = useRouter();
   const { isLoaded, isSignedIn } = useUser();
   const [loginDialogOpen, setLoginDialogOpen] = useState(false);
@@ -30,7 +35,7 @@ export function DashboardGetStartedButton() {
         type="button"
         onClick={openDashboard}
         disabled={!isLoaded}
-        className="active:scale-98 font-semibold tracking-wider "
+        className={cn("active:scale-98 font-semibold tracking-wider", className)}
         variant="default"
       >
         GET STARTED

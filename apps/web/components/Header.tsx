@@ -132,7 +132,7 @@ export function Header() {
         <div className="flex items-center">
           <HomeLink className="flex items-center gap-2 text-lg font-bold tracking-tight">
             <AppLogo className="size-6" />
-            <span>GitLoud</span>
+            <span className="font-[family-name:var(--font-manrope)]">GitLoud</span>
           </HomeLink>
         </div>
 
