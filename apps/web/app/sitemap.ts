@@ -11,7 +11,7 @@ const pages: Array<{
 }> = [
   {
     path: "/",
-    lastModified: "2026-11-24",
+    lastModified: "2026-12-04",
     changeFrequency: "weekly",
     priority: 1,
   },
@@ -20,12 +20,6 @@ const pages: Array<{
     lastModified: "2026-11-24",
     changeFrequency: "monthly",
     priority: 0.8,
-  },
-  {
-    path: "/faq",
-    lastModified: "2026-11-24",
-    changeFrequency: "monthly",
-    priority: 0.7,
   },
   {
     path: "/security-and-privacy",

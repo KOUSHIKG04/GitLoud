@@ -1,35 +1,62 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { cn } from "@repo/ui/lib/utils";
 import type { XPostLength } from "@repo/shared/generations";
 import type { GenerationOptions } from "@/features/generate/lib/use-generate";
 
 const X_LENGTH_KEY = "gitloud:x-post-length:v1";
+const X_LENGTH_CHANGED = "gitloud:x-post-length-changed";
+
+function subscribeToXLength(onChange: () => void) {
+  function onStorage(event: StorageEvent) {
+    if (event.key === X_LENGTH_KEY || event.key === null) onChange();
+  }
+
+  window.addEventListener("storage", onStorage);
+  window.addEventListener(X_LENGTH_CHANGED, onChange);
+  return () => {
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener(X_LENGTH_CHANGED, onChange);
+  };
+}
+
+function getSavedXLength(): XPostLength {
+  try {
+    if (window.localStorage.getItem(X_LENGTH_KEY) === "premium")
+      return "premium";
+  } catch {
+    // Storage can be unavailable in private or restricted browser contexts.
+  }
+  return "standard";
+}
+
+function getServerXLength(): XPostLength {
+  return "standard";
+}
 
 /**
  * X post length is remembered in this browser. Context is per generation.
  */
 export function useGenerationOptions() {
   const [context, setContext] = useState("");
-  const [xPostLength, setXPostLength] = useState<XPostLength>("standard");
-
-  useEffect(() => {
-    try {
-      if (window.localStorage.getItem(X_LENGTH_KEY) === "premium") {
-        setXPostLength("premium");
-      }
-    } catch {
-      /* storage unavailable: keep the default */
-    }
-  }, []);
+  const [temporaryLength, setTemporaryLength] = useState<XPostLength | null>(
+    null,
+  );
+  const savedLength = useSyncExternalStore(
+    subscribeToXLength,
+    getSavedXLength,
+    getServerXLength,
+  );
+  const xPostLength = temporaryLength ?? savedLength;
 
   function updateXPostLength(next: XPostLength) {
-    setXPostLength(next);
     try {
       window.localStorage.setItem(X_LENGTH_KEY, next);
+      setTemporaryLength(null);
+      window.dispatchEvent(new Event(X_LENGTH_CHANGED));
     } catch {
-      /* storage unavailable: the choice lasts for this visit */
+      setTemporaryLength(next);
     }
   }
 
@@ -54,7 +81,7 @@ export function GenerationOptionsPanel({
   return (
     <div className="rounded-sm border border-border">
       <h2 className="px-4 py-3 text-sm font-medium">Options</h2>
-      <div className="space-y-4 border-t border-border px-4 py-4">
+      <div className="space-y-4 border-t border-border p-4">
         <label className="block space-y-2">
           <span className="text-sm text-muted-foreground">
             Extra context: tone, audience, or what you learned

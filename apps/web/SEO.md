@@ -16,6 +16,7 @@ do in Vercel and Google Search Console.
 | robots.txt (dashboard and SSO callback blocked; sign-in and sign-up crawlable so their `noindex` is read) | `app/robots.ts` |
 | Social preview images | `app/opengraph-image.tsx`, `app/twitter-image.tsx` |
 | `/why-it-matters` permanently redirects to `/` | `next.config.js` |
+| `/faq` permanently redirects to the homepage FAQ | `next.config.js` |
 
 ## One-time setup
 
@@ -45,13 +46,13 @@ Go to https://search.google.com/search-console and choose **Add property**.
 
 ### 3. Submit the sitemap
 
-Sitemaps → enter `sitemap.xml` → **Submit**. It should report 6 pages:
-`/`, `/examples`, `/faq`, `/security-and-privacy`, `/feedback`, `/terms`.
+Sitemaps → enter `sitemap.xml` → **Submit**. It should report 5 pages:
+`/`, `/examples`, `/security-and-privacy`, `/feedback`, `/terms`.
 
 ### 4. Request indexing for key pages
 
 URL Inspection → paste the home page URL → **Test live URL** →
-**Request indexing**. Repeat for `/examples` and `/faq`.
+**Request indexing**. Repeat for `/examples`.
 
 ### 5. Check structured data
 

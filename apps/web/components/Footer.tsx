@@ -1,20 +1,37 @@
 "use client";
 
-import Link from "next/link";
-import { Mail } from "lucide-react";
+import Link, { useLinkStatus } from "next/link";
+import { LoaderCircle, Mail } from "lucide-react";
 import { AppLogo } from "@/components/icons/AppLogo";
 import { HomeLink } from "@/components/HomeLink";
 
 const currentYear = new Date().getFullYear();
 
 const supportLinks = [
-  { href: "/faq", label: "FAQ" },
   { href: "/security-and-privacy", label: "Security and privacy" },
   { href: "/terms", label: "Terms of service" },
 ];
 
 const linkClass =
   "text-sm text-muted-foreground transition-colors hover:text-foreground";
+
+function TermsLinkStatus() {
+  const { pending } = useLinkStatus();
+
+  return (
+    <output className="inline-flex size-4 items-center justify-center">
+      {pending && (
+        <>
+          <LoaderCircle
+            aria-hidden="true"
+            className="size-4 motion-safe:animate-spin"
+          />
+          <span className="sr-only">Loading terms of service</span>
+        </>
+      )}
+    </output>
+  );
+}
 
 export function Footer() {
   return (
@@ -29,8 +46,8 @@ export function Footer() {
               </span>
             </HomeLink>
             <p className="max-w-md text-sm leading-6 text-muted-foreground">
-              Free and open source. GitLoud costs nothing to use and its code
-              is public on GitHub.
+              Free and open source. GitLoud costs nothing to use and its code is
+              public on GitHub.
             </p>
             <a
               href="mailto:koushikgdatta5@gmail.com"
@@ -46,8 +63,12 @@ export function Footer() {
             <ul className="mt-4 space-y-3">
               {supportLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className={linkClass}>
+                  <Link
+                    href={link.href}
+                    className={`inline-flex items-center gap-2 ${linkClass}`}
+                  >
                     {link.label}
+                    {link.href === "/terms" && <TermsLinkStatus />}
                   </Link>
                 </li>
               ))}

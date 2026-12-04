@@ -58,7 +58,7 @@ export function LandingDocument() {
             real output from a pull request
           </Link>
           , read the{" "}
-          <Link href="/faq" className={linkClass}>
+          <Link href="#faq" className={linkClass}>
             FAQ
           </Link>
           , or browse the{" "}
@@ -111,7 +111,7 @@ export function LandingDocument() {
         </ol>
       </section>
 
-      <section className="mt-16">
+      <section id="faq" className="mt-16 scroll-mt-24">
         <h2 className="text-xl font-semibold">
           Frequently asked questions
         </h2>

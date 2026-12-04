@@ -20,19 +20,21 @@ export function SectionSkeleton({
 }) {
   return (
     <div
-      role="status"
-      aria-label={label}
       className={cn(
         "space-y-3",
         bordered && "rounded-sm border border-border p-4",
         className,
       )}
     >
-      <Skeleton className="h-4 w-1/3" />
+      <Skeleton aria-hidden="true" className="h-4 w-1/3" />
       {Array.from({ length: rows }, (_, index) => (
-        <Skeleton key={index} className={cn("w-full", rowClassName)} />
+        <Skeleton
+          aria-hidden="true"
+          key={index}
+          className={cn("w-full", rowClassName)}
+        />
       ))}
-      <span className="sr-only">{label}</span>
+      <output className="sr-only">{label}</output>
     </div>
   );
 }

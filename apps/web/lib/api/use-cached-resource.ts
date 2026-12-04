@@ -2,8 +2,7 @@
 
 import { useAuth } from "@clerk/nextjs";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useEffect, useMemo } from "react";
-import { toast } from "sonner";
+import { useCallback, useMemo } from "react";
 
 type Updater<T> = T | null | ((current: T | null) => T | null);
 
@@ -28,15 +27,8 @@ export function useCachedResource<T>(
     queryFn: fetcher,
     enabled: Boolean(userId),
     retry: false,
+    meta: { errorMessage },
   });
-
-  useEffect(() => {
-    if (query.error) {
-      toast.error(
-        query.error instanceof Error ? query.error.message : errorMessage,
-      );
-    }
-  }, [query.error, errorMessage]);
 
   const setData = useCallback(
     (next: Updater<T>) => {

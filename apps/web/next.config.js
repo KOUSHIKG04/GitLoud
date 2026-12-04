@@ -52,6 +52,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/faq",
+        destination: "/#faq",
+        permanent: true,
+      },
+      {
         source: "/security",
         destination: "/security-and-privacy?tab=security",
         permanent: true,
