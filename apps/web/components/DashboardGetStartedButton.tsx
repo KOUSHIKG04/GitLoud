@@ -36,7 +36,7 @@ export function DashboardGetStartedButton({
         onClick={openDashboard}
         disabled={!isLoaded}
         className={cn(
-          "active:scale-98 font-semibold tracking-wider",
+          "active:scale-98 font-semibold tracking-wider text-black",
           className,
         )}
         variant="default"

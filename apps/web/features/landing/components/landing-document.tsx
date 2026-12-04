@@ -73,7 +73,7 @@ export function LandingDocument() {
           .
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <DashboardGetStartedButton className="h-10 bg-amber-900 px-6 text-neutral-200 hover:bg-amber-800" />
+          <DashboardGetStartedButton className="h-10 px-6" />
           <Button
             asChild
             variant="outline"
@@ -118,7 +118,7 @@ export function LandingDocument() {
         <Accordion
           type="single"
           collapsible
-          defaultValue="faq-3"
+          defaultValue="faq-0"
           className="mt-6"
         >
           {seoFaqItems.map((item, index) => (

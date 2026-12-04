@@ -46,7 +46,7 @@ export function PipelineFigure({
 
   return (
     <div
-      className="grid items-center gap-4 md:grid-cols-[minmax(0,1fr)_3rem_auto_3rem_minmax(0,1fr)] md:gap-0"
+      className="grid items-center md:grid-cols-[minmax(0,1fr)_3rem_auto_3rem_minmax(0,1fr)]"
       aria-hidden="true"
     >
       {/* Source: a link typing into the pull request card */}
@@ -79,15 +79,49 @@ export function PipelineFigure({
       <Connector active={done} />
 
       {/* Posts: always shown, light up top to bottom when ready */}
-      <ul className="grid gap-2 max-md:grid-cols-2">
+      <ul
+        className={cn(
+          "relative grid gap-2 max-md:grid-cols-2 max-md:pt-3 md:pl-4",
+          "max-md:before:pointer-events-none max-md:before:absolute max-md:before:inset-x-[calc(25%_-_0.125rem)] max-md:before:top-0 max-md:before:h-px max-md:before:transition-colors",
+          done ? "max-md:before:bg-primary" : "max-md:before:bg-border",
+        )}
+      >
         {outputs.map(({ label, Icon }, index) => {
+          const first = index === 0;
+          const last = index === outputs.length - 1;
           const delay: CSSProperties = {
             transitionDelay:
               done && !finished ? `${OUTPUT_DELAYS[index]}ms` : "0ms",
           };
 
           return (
-            <li key={label}>
+            <li
+              key={label}
+              className={cn(
+                "relative",
+                index < 2 &&
+                  "max-md:before:pointer-events-none max-md:before:absolute max-md:before:-top-3 max-md:before:-bottom-2 max-md:before:left-1/2 max-md:before:w-px max-md:before:transition-colors",
+                index < 2 &&
+                  (done ? "max-md:before:bg-primary" : "max-md:before:bg-border"),
+              )}
+            >
+              <span
+                className={cn(
+                  "pointer-events-none absolute top-0 -bottom-2 -left-4 hidden w-px transition-colors duration-300 md:block",
+                  first && "top-[calc(50%_+_0.5rem)]",
+                  last && "bottom-[calc(50%_+_0.5rem)]",
+                  done ? "bg-primary" : "bg-border",
+                )}
+              />
+              <span
+                className={cn(
+                  "pointer-events-none absolute -left-4 hidden w-4 transition-colors duration-300 md:block",
+                  first && "top-1/2 h-2 rounded-tl-lg border-t border-l",
+                  last && "bottom-1/2 h-2 rounded-bl-lg border-b border-l",
+                  !first && !last && "top-1/2 border-t",
+                  done ? "border-primary" : "border-border",
+                )}
+              />
               <Keycap lit={done} style={delay} className="px-3 py-2.5">
                 <span className="flex items-center gap-3 [&_svg]:size-4">
                   <Icon />
@@ -131,7 +165,7 @@ function Keycap({
       className={cn(
         "relative overflow-hidden rounded-xl border bg-linear-to-b from-neutral-800 to-neutral-950 transition-[border-color,transform,box-shadow] duration-500 ease-out",
         lit
-          ? "-translate-y-1 border-white/25 shadow-[inset_0_1px_0_rgb(255_255_255/0.14),inset_0_-4px_0_rgb(0_0_0/0.55),0_10px_24px_-8px_rgb(0_0_0/0.8)]"
+          ? "border-white/25 shadow-[inset_0_1px_0_rgb(255_255_255/0.14),inset_0_-4px_0_rgb(0_0_0/0.55),0_10px_24px_-8px_rgb(0_0_0/0.8)] md:-translate-y-1"
           : "border-white/10 shadow-[inset_0_1px_0_rgb(255_255_255/0.1),inset_0_-4px_0_rgb(0_0_0/0.55),0_0_0_0_rgb(0_0_0/0)]",
         className,
       )}
