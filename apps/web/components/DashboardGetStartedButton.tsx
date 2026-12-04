@@ -1,7 +1,7 @@
 "use client";
 
-import { AuthRequiredDialog } from "@/components/auth/AuthRequiredDialog";
-import { cn } from "@/lib/utils";
+import { AuthRequiredDialog } from "@/components/AuthRequiredDialog";
+import { cn } from "@repo/ui/lib/utils";
 import { useUser } from "@clerk/nextjs";
 import { Button } from "@repo/ui/components/button";
 import { useRouter } from "next/navigation";
@@ -35,7 +35,10 @@ export function DashboardGetStartedButton({
         type="button"
         onClick={openDashboard}
         disabled={!isLoaded}
-        className={cn("active:scale-98 font-semibold tracking-wider", className)}
+        className={cn(
+          "active:scale-98 font-semibold tracking-wider",
+          className,
+        )}
         variant="default"
       >
         GET STARTED
